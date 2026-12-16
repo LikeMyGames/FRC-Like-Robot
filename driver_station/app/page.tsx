@@ -6,54 +6,27 @@ import RobotStatus from "@/components/Main/RobotStatus";
 import ConnectionsPanel from "@/components/Panels/Connections/Connections";
 import DrivingPanel from "@/components/Panels/Driving";
 import SettingsPanel from "@/components/Panels/Settings";
-import { useState, createContext, useRef, useEffect } from "react";
-import { runExe } from "./scripts/controller-loader";
+import { useState, useRef, useEffect } from "react";
+// import { runExe } from "./scripts/controller-loader";
 import { RobotView } from "@/components/Main/RobotView";
-
-export type LoggerFilter = {
-	all: boolean;
-	log: boolean;
-	success: boolean;
-	warn: boolean;
-	error: boolean;
-	pause: boolean;
-}
-
-export type Log = {
-	type: "log" | "success" | "warn" | "error" | "comment";
-	message: string;
-}
+import {
+	type LoggerFilter,
+	type Log,
+	type RobotStatus as RobotStatusType,
+	type RunSettings,
+	type RobotInfo,
+	RobotRunSettingsContext,
+	LoggerContext,
+	LoggerFilterContext,
+	RobotStatusContext,
+	RobotInfoContext,
+} from "@/app/contexts";
 
 type SocketData = {
 	system_logger?: Log;
-	robot_status?: RobotStatus;
+	robot_status?: RobotStatusType;
 	run_settings?: RunSettings;
 }
-
-export type RobotStatus = {
-	comms: boolean;
-	code: boolean;
-	joy: boolean;
-	message: string;
-	bat_p: number;
-	bat_v: number;
-}
-
-export type RunSettings = {
-	enabled: boolean;
-	mode: string;
-}
-
-export type RobotInfo = {
-	botNet: string
-	controller: string
-}
-
-export const RobotRunSettingsContext = createContext<[RunSettings, (value: RunSettings) => void]>([{} as RunSettings, (value) => { console.log(value) }]);
-export const LoggerContext = createContext<[Log[], () => void]>([[{ type: "success", message: "default message" }] as Log[], () => { }]);;
-export const LoggerFilterContext = createContext<[LoggerFilter, (value: LoggerFilter) => void]>([{} as LoggerFilter, () => { }]);
-export const RobotStatusContext = createContext<[RobotStatus]>([{} as RobotStatus]);
-export const RobotInfoContext = createContext<[RobotInfo, (value: RobotInfo) => void]>([{} as RobotInfo, () => { }])
 
 export default function Home() {
 	const [panel, setPanel] = useState<string>("driving")
@@ -72,15 +45,15 @@ export default function Home() {
 	} as LoggerFilter)
 	const [logs, setLogs] = useState<Log[]>([{ type: "warn", message: "if Robot Websocket connection is not attempted, press the logger window rehresh button" }] as Log[])
 	const newLogs = useRef<Log[]>(logs)
-	const [robotStat, setRobotStat] = useState<RobotStatus>({
+	const [robotStat, setRobotStat] = useState<RobotStatusType>({
 		comms: false,
 		code: false,
 		joy: false,
 		message: "TeleOperated Disabled",
 		bat_p: 50,
 		bat_v: 12.00
-	} as RobotStatus)
-	const newRobotStat = useRef<RobotStatus>(robotStat)
+	} as RobotStatusType)
+	const newRobotStat = useRef<RobotStatusType>(robotStat)
 	const socketMessages = useRef<SocketData[]>([] as SocketData[])
 	const lastSocketMessage = useRef<SocketData>({} as SocketData)
 
@@ -100,6 +73,17 @@ export default function Home() {
 		setRunSettings(settings)
 	}
 
+	// const SetRobotRunSettings = useCallback((settings: RunSettings) => {
+	// 	if (settings.mode != runSettings.mode && runSettings.enabled) {
+	// 		settings.enabled = false
+	// 	}
+	// 	if (robotConn.current) {
+	// 		console.log("sending run_settings change")
+	// 		robotConn.current.send(`{"run_settings":${JSON.stringify(settings)}}`)
+	// 	}
+	// 	setRunSettings(settings)
+	// })
+
 	useEffect(() => {
 		function addLog(log: Log) {
 			newLogs.current = [...newLogs.current, log]
@@ -108,23 +92,23 @@ export default function Home() {
 			}
 		}
 
-		const setRobotStatus = (stat: RobotStatus) => {
+		const setRobotStatus = (stat: RobotStatusType) => {
 			console.log(stat)
 			console.log(robotStat)
 			if (stat !== robotStat) {
 				newRobotStat.current = {
 					...stat,
 					joy: controllerConn.current != null
-				} as RobotStatus
+				} as RobotStatusType
 				console.log("set roboting status")
 				setRobotStat(newRobotStat.current)
 			} else {
-				newRobotStat.current = { ...robotStat, ...stat } as RobotStatus
+				newRobotStat.current = { ...robotStat, ...stat } as RobotStatusType
 			}
 		}
 
 		if (controllerConn.current == null) {
-			runExe("./ControllerInput/ControllerInput.exe")
+			// runExe("./ControllerInput/ControllerInput.exe")
 			console.log("attempting controller re-connect")
 			controllerConn.current = new WebSocket(robotInfo.controller)
 
@@ -141,16 +125,16 @@ export default function Home() {
 			controllerConn.current.onclose = () => {
 				controllerConn.current = null
 				addLog({ type: "warn", message: "controller disconnected" })
-				setRobotStatus({ joy: false } as RobotStatus)
+				setRobotStatus({ joy: false } as RobotStatusType)
 			};
 
-			controllerConn.current.onerror = (error) => {
+			controllerConn.current.onerror = () => {
 				addLog({ type: "error", message: "Controller Websocket connection error" })
-				console.log('Controller WebSocket error:', error);
+				// console.log('Controller WebSocket error:', error);
 			};
 
 			controllerConn.current.onopen = () => {
-				setRobotStatus({ joy: true } as RobotStatus)
+				setRobotStatus({ joy: true } as RobotStatusType)
 				addLog({ type: "success", message: "Controller WebSocket connected" })
 				if (controllerConn.current) {
 					controllerConn.current.send(`{"message":"controller connection good"}`)
@@ -158,7 +142,7 @@ export default function Home() {
 			};
 		}
 
-		if ((robotConn.current == null)) {
+		if (robotConn.current == null && robotInfo.botNet !== "") {
 			console.log("attempting websocket re-connect")
 			robotConn.current = new WebSocket("ws://" + robotInfo.botNet + ":8080");
 
@@ -188,14 +172,14 @@ export default function Home() {
 					message: "No Robot Connection",
 					bat_p: 0,
 					bat_v: 0
-				} as RobotStatus)
+				} as RobotStatusType)
 				SetRobotRunSettings({ ...runSettings, enabled: false })
 				console.log('WebSocket connection closed');
 			};
 
-			robotConn.current.onerror = (error) => {
+			robotConn.current.onerror = () => {
 				addLog({ type: "error", message: "Robot Websocket connection error" })
-				console.log('WebSocket error:', error);
+				// console.log('WebSocket error:', error);
 			};
 
 			robotConn.current.onopen = () => {
@@ -208,13 +192,13 @@ export default function Home() {
 			};
 		}
 
-	}, [logs, robotInfo, robotConn, robotStat, newRobotStat, loggerFilter]);
+	});
 
 	useEffect(() => {
 		if (localStorage) {
 			setRobotInfo({
-				...robotInfo,
-				botNet: localStorage.getItem("BotNet") ?? ""
+				botNet: localStorage.getItem("BotNet") ?? "",
+				controller: "ws://localhost:3030"
 			})
 		}
 	}, []);
@@ -274,8 +258,4 @@ export default function Home() {
 			</div>
 		</div >
 	)
-}
-
-export function useRobotContext() {
-	return { RobotRunSettingsContext, RobotStatusContext, LoggerContext, LoggerFilterContext, RobotInfoContext }
 }

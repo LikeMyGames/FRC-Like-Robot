@@ -1,25 +1,48 @@
 {
-  "name": "driver_station",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
-  },
-  "dependencies": {
-    "next": "15.4.10",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
-  },
-  "devDependencies": {
-    "@eslint/eslintrc": "^3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "15.3.1",
-    "typescript": "^5"
-  }
+	"name": "driver_station",
+	"description": "An app designed to control the robot whose project is associated with this",
+	"version": "0.1.0",
+	"private": true,
+	"author": "Dominic Camill",
+	"main": "main.js",
+	"type": "module",
+	"scripts": {
+		"dev": "next dev --turbopack",
+		"build": "next build && next export",
+		"start-next": "next start",
+		"start": "electron .",
+		"lint": "next lint",
+		"pack": "next build && electron-builder"
+	},
+	"dependencies": {
+		"next": "15.4.10",
+		"react": "^19.0.0",
+		"react-dom": "^19.0.0"
+	},
+	"devDependencies": {
+		"@eslint/eslintrc": "^3",
+		"@types/node": "^20",
+		"@types/react": "^19",
+		"@types/react-dom": "^19",
+		"electron": "^41.7.1",
+		"electron-builder": "^26.15.3",
+		"eslint": "^9",
+		"eslint-config-next": "15.3.1",
+		"typescript": "^5"
+	},
+	"build": {
+		"appId": "com.dcamill.driver-station",
+		"files": [
+			"main.js",
+			"out",
+			"ControllerInput/controller_input.exe"
+		],
+		"directories": {
+			"buildResources": "assets",
+			"output": "dist"
+		},
+		"win": {
+			"target": "nsis"
+		}
+	}
 }

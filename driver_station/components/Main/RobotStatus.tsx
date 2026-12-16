@@ -1,10 +1,8 @@
-import { useContext } from "react"
 import style from "./RobotStatus.module.css"
-import { useRobotContext } from "@/app/page"
+import { useRobotStatusContext } from "@/app/contexts"
 
 export default function RobotStatus() {
-    const { RobotStatusContext } = useRobotContext()
-    const [robotStat] = useContext(RobotStatusContext)
+    const [robotStat] = useRobotStatusContext();
 
     return (
         <div className={`${style.panel_item_subpanel} ${style.robot_status}`}>

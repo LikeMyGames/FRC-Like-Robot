@@ -1,9 +1,8 @@
 import style from "./Driving.module.css"
-import { RobotRunSettingsContext } from "@/app/page"
-import { useContext } from "react"
+import { useRobotRunSettingsContext } from "@/app/contexts"
 
 export default function DrivingPanel() {
-    const [runSettings, setRunSettings] = useContext(RobotRunSettingsContext);
+    const [runSettings, setRunSettings] = useRobotRunSettingsContext();
 
     return (
         <>

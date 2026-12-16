@@ -1,15 +1,14 @@
 import style from "./Logger.module.css"
-import { useRobotContext, LoggerFilter, Log } from "@/app/page"
-import { useContext, useEffect, useRef } from "react"
+import { useLoggerContext, useLoggerFilterContext, type LoggerFilter, type Log } from "@/app/contexts"
+import { useEffect, useRef } from "react"
 import Icon from "../Basic/Icon"
 
 
 
 export default function Logger() {
-	const { LoggerContext, LoggerFilterContext } = useRobotContext()
-	const [logs, resetLogs] = useContext(LoggerContext)
+	const [logs, resetLogs] = useLoggerContext();
 	const displayedLogs = useRef<Log[]>(logs)
-	const [loggerFilter, setLoggerFilter] = useContext(LoggerFilterContext);
+	const [loggerFilter, setLoggerFilter] = useLoggerFilterContext();
 
 	function calculateLoggerFilter(filter: LoggerFilter) {
 		if (filter.log && filter.success && filter.warn && filter.error) {

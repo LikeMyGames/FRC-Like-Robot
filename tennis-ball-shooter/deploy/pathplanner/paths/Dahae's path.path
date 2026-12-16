@@ -21,7 +21,7 @@
       },
       "prevControl": {
         "x": 3.588988986204922,
-        "y": 0.7332756854285658
+        "y": 0.7332756854285659
       },
       "nextControl": {
         "x": 8.499481927712864,
@@ -93,7 +93,7 @@
     "rotation": 0.0
   },
   "reversed": false,
-  "folder": "Director Paths",
+  "folder": null,
   "idealStartingState": {
     "velocity": 0,
     "rotation": 0.0

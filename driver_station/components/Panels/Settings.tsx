@@ -1,10 +1,9 @@
-import { useContext, useEffect, useRef } from "react"
+import { useEffect, useRef } from "react"
 import style from "./Settings.module.css"
-import { useRobotContext } from "@/app/page"
+import { useRobotInfoContext } from "@/app/contexts"
 
 export default function SettingsPanel() {
-	const { RobotInfoContext } = useRobotContext()
-	const [robotInfo, setRobotInfo] = useContext(RobotInfoContext)
+	const [robotInfo, setRobotInfo] = useRobotInfoContext();
 	const BotNetRef = useRef<string>(robotInfo.botNet)
 
 	function checkBotNot() {
@@ -15,10 +14,11 @@ export default function SettingsPanel() {
 			}
 			console.log("New BotNet: ", BotNetRef.current)
 			setRobotInfo({ ...robotInfo, botNet: BotNetRef.current })
-		}, 3000)
+		}, 1000)
 	}
 
 	useEffect(() => {
+		console.log(robotInfo);
 		if (localStorage) {
 			localStorage.setItem("BotNet", robotInfo.botNet)
 		}
@@ -34,6 +34,12 @@ export default function SettingsPanel() {
 							e.preventDefault();
 							BotNetRef.current = e.target.value
 							checkBotNot()
+						}}
+						onChangeCapture={(e) => {
+							e.preventDefault();
+							BotNetRef.current = e.currentTarget.value;
+							console.log("New BotNet: ", BotNetRef.current)
+							setRobotInfo({ ...robotInfo, botNet: BotNetRef.current });
 						}}
 
 					></input>
