@@ -1,6 +1,6 @@
 package ${name}
 
-include (
+import (
     "github.com/LikeMyGames/FRC-Like-Robot/gobot/command"
 )
 

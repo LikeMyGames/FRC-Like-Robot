@@ -423,7 +423,7 @@ func CreateCommand(name string) {
 			fmt.Println("Name must be a valid file path or name input")
 		}
 
-		file, err = os.Create(fmt.Sprintf("./commands/%s/%s.go", name))
+		file, err = os.Create(fmt.Sprintf("./commands/%s/%s.go", name, name))
 		if err != nil {
 			fmt.Println("Name must be a valid file path or name input")
 		}
