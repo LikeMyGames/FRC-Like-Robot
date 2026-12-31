@@ -11,8 +11,8 @@ import (
 	intake_types "tennis-ball-shooter/subsystems/intake/types"
 	shooter_types "tennis-ball-shooter/subsystems/shooter/types"
 
-	"github.com/LikeMyGames/FRC-Like-Robot/state/constantTypes"
-	"github.com/LikeMyGames/FRC-Like-Robot/state/drive/swerve"
+	"github.com/LikeMyGames/FRC-Like-Robot/gobot/constantTypes"
+	"github.com/LikeMyGames/FRC-Like-Robot/gobot/drive/swerve"
 )
 
 type (
@@ -170,6 +170,8 @@ var Intake intake_types.Constants = intake_types.Constants{
 	ExtensionMotorCosFF:                  0,
 	ExtensionMotorVelocityConversion:     1,
 	ExtensionMotorAccelerationConversion: 1,
+
+	ExtendedMotorAngle: 180,
 }
 
 var Battery constantTypes.Battery = constantTypes.Battery{

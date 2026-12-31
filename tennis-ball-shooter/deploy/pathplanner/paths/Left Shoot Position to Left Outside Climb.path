@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.5,
-        "y": 4.662524964336662
+        "x": 2.564051355206847,
+        "y": 4.843666191155493
       },
       "prevControl": null,
       "nextControl": {
-        "x": 3.3033012048192774,
-        "y": 3.974079181204133
+        "x": 2.3673525600261245,
+        "y": 4.155220408022964
       },
       "isLocked": false,
       "linkedName": "Left Shoot"
@@ -32,12 +32,12 @@
     },
     {
       "anchor": {
-        "x": 1.38,
-        "y": 4.16
+        "x": 1.15,
+        "y": 4.175
       },
       "prevControl": {
-        "x": 1.63,
-        "y": 4.16
+        "x": 1.4,
+        "y": 4.175
       },
       "nextControl": null,
       "isLocked": false,
@@ -54,8 +54,8 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 3.0,
-    "maxAcceleration": 3.0,
+    "maxVelocity": 1.5,
+    "maxAcceleration": 1.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,
@@ -66,7 +66,7 @@
     "rotation": 90.0
   },
   "reversed": false,
-  "folder": null,
+  "folder": "Shoot - Outside Climb",
   "idealStartingState": {
     "velocity": 0,
     "rotation": -20.0

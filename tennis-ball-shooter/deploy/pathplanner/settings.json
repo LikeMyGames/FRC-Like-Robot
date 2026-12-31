@@ -4,28 +4,26 @@
   "holonomicMode": true,
   "pathFolders": [
     "Director Paths",
-    "Climb Line Ups",
+    "Start - Single Pass - Shoot Position",
     "Shoot - Outside Climb",
-    "Start - Shoot",
-    "Start - Single Pass - Shoot Position"
+    "Start - Shoot"
   ],
   "autoFolders": [
-    "Start - Neutral Pass - Left Outside Climb",
     "Start - Preload Shoot - Outside Climb"
   ],
-  "defaultMaxVel": 3.0,
-  "defaultMaxAccel": 3.0,
+  "defaultMaxVel": 1.5,
+  "defaultMaxAccel": 1.0,
   "defaultMaxAngVel": 540.0,
   "defaultMaxAngAccel": 720.0,
   "defaultNominalVoltage": 12.0,
-  "robotMass": 74.088,
+  "robotMass": 49.89516,
   "robotMOI": 6.883,
   "robotTrackwidth": 0.546,
-  "driveWheelRadius": 0.0381,
+  "driveWheelRadius": 0.037225,
   "driveGearing": 5.08,
   "maxDriveSpeed": 5.45,
   "driveMotorType": "vortex",
-  "driveCurrentLimit": 40.0,
+  "driveCurrentLimit": 30.0,
   "wheelCOF": 1.2,
   "flModuleX": 0.29845,
   "flModuleY": 0.29845,
@@ -38,9 +36,9 @@
   "bumperOffsetX": 0.0,
   "bumperOffsetY": 0.0,
   "robotFeatures": [
-    "{\"name\":\"Shooter\",\"type\":\"rounded_rect\",\"data\":{\"center\":{\"x\":0.216,\"y\":0.0},\"size\":{\"width\":0.4572,\"length\":0.254},\"borderRadius\":0.05,\"strokeWidth\":0.02,\"filled\":false}}",
-    "{\"name\":\"Intake\",\"type\":\"line\",\"data\":{\"start\":{\"x\":-0.5969,\"y\":0.2032},\"end\":{\"x\":-0.5969,\"y\":-0.2032},\"strokeWidth\":0.02}}",
-    "{\"name\":\"Climber Indent\",\"type\":\"rounded_rect\",\"data\":{\"center\":{\"x\":0.0,\"y\":0.3175},\"size\":{\"width\":0.2032,\"length\":0.127},\"borderRadius\":0.025,\"strokeWidth\":0.02,\"filled\":false}}",
-    "{\"name\":\"Robot Frame\",\"type\":\"rounded_rect\",\"data\":{\"center\":{\"x\":0.0,\"y\":0.0},\"size\":{\"width\":0.6858,\"length\":0.6858},\"borderRadius\":0.025,\"strokeWidth\":0.02,\"filled\":false}}"
+    "{\"name\":\"Shooter\",\"type\":\"rounded_rect\",\"data\":{\"center\":{\"x\":0.1778,\"y\":0.0},\"size\":{\"width\":0.4318,\"length\":0.3302},\"borderRadius\":0.02,\"strokeWidth\":0.02,\"filled\":false}}",
+    "{\"name\":\"Climber\",\"type\":\"rounded_rect\",\"data\":{\"center\":{\"x\":0.0,\"y\":0.3429},\"size\":{\"width\":0.1524,\"length\":0.1016},\"borderRadius\":0.01,\"strokeWidth\":0.02,\"filled\":false}}",
+    "{\"name\":\"Intake\",\"type\":\"line\",\"data\":{\"start\":{\"x\":-0.5715,\"y\":0.2159},\"end\":{\"x\":-0.5715,\"y\":-0.2159},\"strokeWidth\":0.02}}",
+    "{\"name\":\"Chassis\",\"type\":\"rounded_rect\",\"data\":{\"center\":{\"x\":0.0,\"y\":0.0},\"size\":{\"width\":0.6858,\"length\":0.6858},\"borderRadius\":0.05,\"strokeWidth\":0.02,\"filled\":false}}"
   ]
 }

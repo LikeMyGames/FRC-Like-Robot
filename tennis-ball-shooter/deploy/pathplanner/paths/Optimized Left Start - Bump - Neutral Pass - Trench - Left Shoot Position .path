@@ -3,12 +3,12 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.5,
+        "x": 3.6,
         "y": 5.5
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.188053365565731,
+        "x": 5.28805336556573,
         "y": 5.327176051906964
       },
       "isLocked": true,
@@ -128,12 +128,12 @@
     },
     {
       "anchor": {
-        "x": 3.5,
-        "y": 4.662524964336662
+        "x": 2.564051355206847,
+        "y": 4.843666191155493
       },
       "prevControl": {
-        "x": 2.277232466669592,
-        "y": 6.0773620988036745
+        "x": 1.3412838218764391,
+        "y": 6.258503325622505
       },
       "nextControl": null,
       "isLocked": true,
@@ -206,8 +206,8 @@
     }
   ],
   "globalConstraints": {
-    "maxVelocity": 3.0,
-    "maxAcceleration": 3.0,
+    "maxVelocity": 1.5,
+    "maxAcceleration": 1.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,
@@ -218,10 +218,10 @@
     "rotation": -20.0
   },
   "reversed": false,
-  "folder": null,
+  "folder": "Start - Single Pass - Shoot Position",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 0.0
+    "rotation": 180.0
   },
   "useDefaultConstraints": true
 }

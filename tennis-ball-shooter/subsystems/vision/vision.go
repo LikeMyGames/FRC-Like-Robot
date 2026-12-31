@@ -3,7 +3,7 @@ package vision
 import (
 	vision_types "tennis-ball-shooter/subsystems/vision/types"
 
-	"github.com/LikeMyGames/FRC-Like-Robot/state/photonvision"
+	"github.com/LikeMyGames/FRC-Like-Robot/gobot/photonvision"
 )
 
 type VisionSubsystem vision_types.VisionSubsystem

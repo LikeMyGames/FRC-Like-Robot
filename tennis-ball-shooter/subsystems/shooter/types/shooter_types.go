@@ -1,8 +1,8 @@
 package shooter_types
 
 import (
-	motor "github.com/LikeMyGames/FRC-Like-Robot/state/motor_controller"
-	"github.com/LikeMyGames/FRC-Like-Robot/state/state_machine"
+	motor "github.com/LikeMyGames/FRC-Like-Robot/gobot/motor_controller"
+	"github.com/LikeMyGames/FRC-Like-Robot/gobot/state_machine"
 )
 
 type (

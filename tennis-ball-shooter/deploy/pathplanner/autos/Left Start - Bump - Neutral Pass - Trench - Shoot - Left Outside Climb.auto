@@ -51,6 +51,6 @@
     }
   },
   "resetOdom": true,
-  "folder": "Start - Neutral Pass - Left Outside Climb",
+  "folder": null,
   "choreoAuto": false
 }

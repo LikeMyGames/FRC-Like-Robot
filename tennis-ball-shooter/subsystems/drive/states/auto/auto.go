@@ -1,16 +1,22 @@
 package auto
 
-import drive_types "tennis-ball-shooter/subsystems/drive/types"
+import (
+	drive_types "tennis-ball-shooter/subsystems/drive/types"
+
+	"github.com/LikeMyGames/FRC-Like-Robot/gobot/utils/mathutils"
+)
 
 type Auto struct {
 	name           string
 	driveSubsystem *drive_types.DriveSubsystem
+	driveFunc      func(trans, rot mathutils.Vector2D, worldRelative bool)
 }
 
-func Get(driveSubsystem *drive_types.DriveSubsystem) *Auto {
+func Get(driveSubsystem *drive_types.DriveSubsystem, driveFunc func(trans, rot mathutils.Vector2D, worldRelative bool)) *Auto {
 	s := new(Auto)
 	s.name = "AUTO"
 	s.driveSubsystem = driveSubsystem
+	s.driveFunc = driveFunc
 
 	return s
 }

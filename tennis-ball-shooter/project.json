@@ -1,7 +1,7 @@
 {
 	"Name": "tennis-ball-shooter",
 	"Version": "0.0.0",
-	"RobotIP": "192.168.1.50",
+	"RobotIP": "10.0.1.1",
 	"TeamNum": 1,
 	"Architecture": "Stated",
 	"EntranceFile": "main.go",

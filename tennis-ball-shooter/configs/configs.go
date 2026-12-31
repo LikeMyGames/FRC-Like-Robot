@@ -5,7 +5,7 @@ import (
 	intake_types "tennis-ball-shooter/subsystems/intake/types"
 	shooter_types "tennis-ball-shooter/subsystems/shooter/types"
 
-	motor "github.com/LikeMyGames/FRC-Like-Robot/state/motor_controller"
+	motor "github.com/LikeMyGames/FRC-Like-Robot/gobot/motor_controller"
 )
 
 func DriveMotor() motor.Config {

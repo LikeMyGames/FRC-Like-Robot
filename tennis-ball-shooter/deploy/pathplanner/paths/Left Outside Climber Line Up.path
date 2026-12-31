@@ -16,12 +16,12 @@
     },
     {
       "anchor": {
-        "x": 1.37,
-        "y": 4.16
+        "x": 1.15,
+        "y": 4.175
       },
       "prevControl": {
-        "x": 1.62,
-        "y": 4.16
+        "x": 1.4,
+        "y": 4.175
       },
       "nextControl": null,
       "isLocked": true,
@@ -45,7 +45,7 @@
     "rotation": 90.0
   },
   "reversed": false,
-  "folder": "Climb Line Ups",
+  "folder": null,
   "idealStartingState": {
     "velocity": 0,
     "rotation": 90.0

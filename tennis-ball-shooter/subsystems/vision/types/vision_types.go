@@ -1,8 +1,8 @@
 package vision_types
 
 import (
-	"github.com/LikeMyGames/FRC-Like-Robot/state/photonvision"
-	"github.com/LikeMyGames/FRC-Like-Robot/state/utils/mathutils"
+	"github.com/LikeMyGames/FRC-Like-Robot/gobot/photonvision"
+	"github.com/LikeMyGames/FRC-Like-Robot/gobot/utils/mathutils"
 )
 
 type VisionSubsystem struct {

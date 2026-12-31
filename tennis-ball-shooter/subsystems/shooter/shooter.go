@@ -8,9 +8,9 @@ import (
 	"tennis-ball-shooter/subsystems/shooter/states/stored"
 	shooter_types "tennis-ball-shooter/subsystems/shooter/types"
 
-	"github.com/LikeMyGames/FRC-Like-Robot/state/game/field"
-	motor "github.com/LikeMyGames/FRC-Like-Robot/state/motor_controller"
-	"github.com/LikeMyGames/FRC-Like-Robot/state/state_machine"
+	"github.com/LikeMyGames/FRC-Like-Robot/gobot/game/field"
+	motor "github.com/LikeMyGames/FRC-Like-Robot/gobot/motor_controller"
+	"github.com/LikeMyGames/FRC-Like-Robot/gobot/state_machine"
 )
 
 type ShooterSubsystem shooter_types.ShooterSubsystem

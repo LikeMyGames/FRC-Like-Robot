@@ -12,6 +12,8 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strings"
+	"sync"
 )
 
 type (
@@ -95,6 +97,14 @@ func main() {
 			},
 			ShortDescription: "A command that builds the project for the current OS and runs it",
 			LongDescription:  "Builds the project for the device's OS. For example, running this command on a windows/amd64 computer will create and run a bin.temp.exe file",
+		},
+		"new": {
+			Action: func() {
+				NewFromTemplate(args[1], args[2])
+			},
+			ShortDescription: "A command that allow for the creation of new files from templates",
+			LongDescription: `command: 
+			subsystem: `,
 		},
 	}
 
@@ -194,10 +204,10 @@ func NewProject(name string) {
 		panic(fmt.Sprint("Could not create go.mod file:", err.Error()))
 	}
 
-	exec.Command("go", "get", "github.com/LikeMyGames/FRC-Like-Robot/state@0.0.0").Run()
-	exec.Command("go", "get", "github.com/LikeMyGames/FRC-Like-Robot/state/robot@0.0.0").Run()
-	exec.Command("go", "get", "github.com/LikeMyGames/FRC-Like-Robot/state/constants@0.0.0").Run()
-	exec.Command("go", "get", "github.com/LikeMyGames/FRC-Like-Robot/state/conn@0.0.0").Run()
+	exec.Command("go", "get", "github.com/LikeMyGames/FRC-Like-Robot/gobot@0.0.0").Run()
+	exec.Command("go", "get", "github.com/LikeMyGames/FRC-Like-Robot/gobot/robot@0.0.0").Run()
+	exec.Command("go", "get", "github.com/LikeMyGames/FRC-Like-Robot/gobot/constants@0.0.0").Run()
+	exec.Command("go", "get", "github.com/LikeMyGames/FRC-Like-Robot/gobot/conn@0.0.0").Run()
 
 	cmd := exec.Command("go", "mod", "tidy")
 	fmt.Println(cmd.Path)
@@ -255,6 +265,8 @@ func CompileProject() {
 	if err != nil {
 		panic(err)
 	}
+
+	fmt.Println("Build Complete")
 }
 
 func TransferExeToRobot() {
@@ -386,4 +398,59 @@ func DebugProject() {
 	if err != nil {
 		panic(err)
 	}
+}
+
+func NewFromTemplate(fileType string, name string) {
+	if _, err := os.ReadFile("project.json"); err != nil {
+		fmt.Println("Please navigate to a Gobot project to add templates of any variety")
+		return
+	}
+	switch fileType {
+	case "command":
+		CreateCommand(name)
+	}
+}
+
+func CreateCommand(name string) {
+	wg := new(sync.WaitGroup)
+
+	file := new(os.File)
+	var fileContents string
+
+	wg.Go(func() {
+		err := os.MkdirAll(fmt.Sprintf("./commands/%s", name), os.ModeDir)
+		if err != nil {
+			fmt.Println("Name must be a valid file path or name input")
+		}
+
+		file, err = os.Create(fmt.Sprintf("./commands/%s/%s.go", name))
+		if err != nil {
+			fmt.Println("Name must be a valid file path or name input")
+		}
+	})
+
+	wg.Go(func() {
+		resp, err := http.Get("https://raw.githubusercontent.com/LikeMyGames/FRC-Like-Robot/refs/heads/main/command_template.txt")
+		if err != nil {
+			panic(err)
+		}
+		defer resp.Body.Close()
+
+		if resp.StatusCode != http.StatusOK {
+			panic(fmt.Sprint("Error: Received non-OK status code:", resp.StatusCode))
+		}
+
+		data, err := io.ReadAll(resp.Body)
+		if err != nil {
+			panic(fmt.Sprint("Error reading response body:", err))
+		}
+
+		fileContents = string(data)
+		fileContents = strings.ReplaceAll(fileContents, "${name}", name)
+	})
+
+	wg.Wait()
+
+	file.WriteString(fileContents)
+	file.Close()
 }

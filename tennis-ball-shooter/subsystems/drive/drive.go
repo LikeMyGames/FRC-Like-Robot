@@ -8,11 +8,11 @@ import (
 	"tennis-ball-shooter/subsystems/drive/states/teleop"
 	drive_types "tennis-ball-shooter/subsystems/drive/types"
 
-	"github.com/LikeMyGames/FRC-Like-Robot/state/controller"
-	"github.com/LikeMyGames/FRC-Like-Robot/state/drive/swerve"
-	"github.com/LikeMyGames/FRC-Like-Robot/state/event"
-	"github.com/LikeMyGames/FRC-Like-Robot/state/state_machine"
-	"github.com/LikeMyGames/FRC-Like-Robot/state/utils/mathutils"
+	"github.com/LikeMyGames/FRC-Like-Robot/gobot/controller"
+	"github.com/LikeMyGames/FRC-Like-Robot/gobot/drive/swerve"
+	"github.com/LikeMyGames/FRC-Like-Robot/gobot/event"
+	"github.com/LikeMyGames/FRC-Like-Robot/gobot/state_machine"
+	"github.com/LikeMyGames/FRC-Like-Robot/gobot/utils/mathutils"
 )
 
 type (
@@ -39,8 +39,8 @@ func New() *DriveSubsystem {
 	s := new(DriveSubsystem)
 	s.SwerveDrive = swerve.NewSwerveDriveWithConfigs(constants.Drive.Swerve, configs.DriveMotor(), configs.AzimuthMotor())
 	s.StateMachine = state_machine.NewStateMachine(
-		teleop.Get(s.purify()),
-		auto.Get(s.purify()),
+		teleop.Get(s.purify(), s.Drive, s.DriverController),
+		auto.Get(s.purify(), s.Drive),
 	)
 
 	s.DriverController = controller.GetController(constants.DriverControllerNum)
@@ -66,7 +66,7 @@ func (s *DriveSubsystem) Initialize() {
 }
 
 func (s *DriveSubsystem) Periodic() {
-
+	s.StateMachine.Run()
 }
 
 func (drive *DriveSubsystem) Drive(trans, rot mathutils.Vector2D, worldRelative bool) {

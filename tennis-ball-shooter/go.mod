@@ -2,9 +2,9 @@ module tennis-ball-shooter
 
 go 1.25.4
 
-require github.com/LikeMyGames/FRC-Like-Robot/state v0.0.0-20250924013705-647f9ffa42ef
+require github.com/LikeMyGames/FRC-Like-Robot/gobot v0.0.0-20250924013705-647f9ffa42ef
 
-replace github.com/LikeMyGames/FRC-Like-Robot/state => ./../state
+replace github.com/LikeMyGames/FRC-Like-Robot/gobot => ./../gobot
 
 require (
 	github.com/creack/goselect v0.1.2 // indirect

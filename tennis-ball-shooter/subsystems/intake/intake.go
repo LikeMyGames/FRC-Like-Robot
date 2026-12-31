@@ -8,8 +8,8 @@ import (
 	"tennis-ball-shooter/subsystems/intake/states/stored"
 	intake_types "tennis-ball-shooter/subsystems/intake/types"
 
-	motor "github.com/LikeMyGames/FRC-Like-Robot/state/motor_controller"
-	"github.com/LikeMyGames/FRC-Like-Robot/state/state_machine"
+	motor "github.com/LikeMyGames/FRC-Like-Robot/gobot/motor_controller"
+	"github.com/LikeMyGames/FRC-Like-Robot/gobot/state_machine"
 )
 
 type IntakeSubsystem intake_types.IntakeSubsystem
